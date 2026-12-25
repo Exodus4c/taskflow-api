@@ -24,15 +24,23 @@ This project is part of my backend development learning journey.
 ## Project Structure
 
 taskflow-api/
+│
 ├── src/
 │   └── server.js
+│
 ├── week1/
 │   └── labs/
 │       ├── fetch-todos.js
 │       └── week1-network.md
+│
 ├── screenshots/
+│   ├── welcome-route.png
+│   ├── health-route.png
+│   └── not-found-route.png
+│
 ├── package.json
-└── README.md
+├── README.md
+└── package-lock.json (if generated)
 
 ## Requirements
 
