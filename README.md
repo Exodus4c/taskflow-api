@@ -24,14 +24,23 @@ This project is part of my backend development learning journey.
 ## Project Structure
 
 taskflow-api/
+├── cli/
+│   ├── index.js
+│   └── taskStore.js
+├── data/
+│   └── tasks.json (ignored by Git)
 ├── src/
-│   └── server.js
+│   ├── server.js
+│   └── utils/
+│       ├── jsonUtils.js
+│       └── taskHelpers.js
 ├── week1/
 │   └── labs/
 │       ├── fetch-todos.js
 │       └── week1-network.md
 ├── screenshots/
 ├── package.json
+├── .gitignore
 └── README.md
 
 ## Requirements
@@ -104,6 +113,80 @@ node week1/labs/fetch-todos.js
 The API was tested using Postman.
 
 Screenshots of the welcome, health, and 404 responses are included in the screenshots folder.
+
+## Week 02 — CLI Task Manager
+
+A command-line task manager built with Node.js modules and asynchronous file operations. Tasks are stored locally in a JSON file.
+
+### Features
+
+- Add new tasks.
+- List saved tasks.
+- Filter tasks by status.
+- Sort tasks by creation date.
+- Count tasks by status.
+- Paginate task results.
+- Mark tasks as completed.
+- Delete tasks.
+- Handle invalid input and unknown task IDs.
+
+### Available Commands
+
+**Add a task**
+
+```bash
+npm run cli -- add "Write report"
+npm run cli -- add "Study Node.js" high
+```
+
+**List tasks**
+
+```bash
+npm run cli -- list
+npm run cli -- list todo
+```
+
+**Mark a task as done**
+
+```bash
+npm run cli -- done TASK_ID
+```
+
+**Delete a task**
+
+```bash
+npm run cli -- delete TASK_ID
+```
+
+### Task Structure
+
+Each task follows this structure:
+
+```json
+{
+  "id": "unique-id",
+  "title": "Write report",
+  "status": "todo",
+  "priority": "medium",
+  "createdAt": "2026-12-30T08:00:00.000Z"
+}
+```
+
+**Task statuses:** `todo`, `in-progress`, `done`.
+
+**Task priorities:** `low`, `medium`, `high`.
+
+### Data Storage
+
+Tasks are stored in `data/tasks.json`.
+
+The application uses Node.js `fs/promises` with `async/await` for asynchronous file operations. JSON data is written to a temporary file and then renamed to the target file.
+
+Generated task data is ignored by Git and is not committed to the repository.
+
+### Error Handling
+
+The CLI validates task titles, priorities, commands, and task IDs. Invalid input produces readable error messages and exits with code 1.
 
 ## Learning Objectives
 
